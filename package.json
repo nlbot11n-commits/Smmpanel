@@ -1,13 +1,10 @@
 {
   "name": "rhs-smm-panel",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "RHS SMM Panel starter for managing legitimate social media marketing services and customer orders.",
+  "description": "RHS SMM Panel with employee assignments and per-order commissions.",
   "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
   "engines": { "node": ">=20" },
   "dependencies": {
     "bcryptjs": "^2.4.3",

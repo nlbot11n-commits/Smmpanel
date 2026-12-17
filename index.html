@@ -1,53 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RHS SMM PANEL</title><link rel="stylesheet" href="/style.css">
-</head>
-<body>
-<header class="top"><a class="brand" href="/">RHS <span>SMM PANEL</span></a><div id="topUser"></div></header>
-<main class="wrap">
-  <section class="hero">
-    <div><p class="eyebrow">SOCIAL MEDIA MARKETING MANAGEMENT</p><h1>Grow your brand.<br><span>Manage it smarter.</span></h1>
-    <p class="muted">A simple dashboard to order and manage legitimate social media marketing services.</p></div>
-    <div class="hero-card"><div class="dot"></div><b>RHS Marketing Desk</b><p class="muted small">Services · Orders · Wallet · Support</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  </section>
-
-  <section id="auth" class="panel auth-grid">
-    <div><h2>Sign in</h2><form id="loginForm"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form></div>
-    <div><h2>Create account</h2><form id="registerForm"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="10" placeholder="Password (10+ characters)" required><button class="secondary">Register</button></form></div>
-  </section>
-
-  <section id="app" hidden>
-    <div class="stats"><div class="stat"><small>Wallet balance</small><strong id="balance">৳0</strong></div><div class="stat"><small>Account</small><strong id="userName">Customer</strong></div><div class="stat"><small>Role</small><strong id="userRole">Customer</strong></div></div>
-    <div class="columns">
-      <section class="panel"><h2>Place an order</h2><form id="orderForm">
-        <label>Choose service<select name="serviceId" id="serviceSelect" required></select></label>
-        <div id="serviceInfo" class="hint"></div>
-        <label>Target URL<input name="targetUrl" type="url" placeholder="https://..." required></label>
-        <label>Quantity<input name="quantity" type="number" min="1" max="100000" value="1" required></label>
-        <p class="hint" id="pricePreview"></p><button>Submit order</button>
-      </form></section>
-      <section class="panel"><h2>Add funds</h2><p class="muted small">Submit a payment reference for manual admin verification. Never share your PIN or OTP.</p>
-        <form id="depositForm"><label>Payment method<select name="method"><option>bKash</option><option>Nagad</option><option>Bank transfer</option></select></label>
-        <label>Amount (BDT)<input name="amount" type="number" min="50" max="1000000" required></label>
-        <label>Transaction/reference ID<input name="reference" required></label><button class="secondary">Request deposit</button></form>
-      </section>
-    </div>
-    <section class="panel"><div class="section-head"><h2>Available services</h2><button class="quiet" id="refresh">Refresh</button></div><div id="services" class="service-grid"></div></section>
-    <section class="panel"><h2>My orders</h2><div id="orders"></div></section>
-    <section class="panel"><h2>My deposits</h2><div id="deposits"></div></section>
-    <section id="admin" class="panel" hidden><h2>Admin management</h2>
-      <h3>Add a service</h3><form id="serviceForm" class="service-form">
-        <input name="title" placeholder="Service title" required><input name="platform" placeholder="Platform" required>
-        <input name="category" placeholder="Category" required><input name="price" type="number" min="1" placeholder="Price per unit (BDT)" required>
-        <input name="description" placeholder="Description" required><button>Add service</button>
-      </form>
-      <h3>Customer orders</h3><div id="adminOrders"></div><h3>Deposit requests</h3><div id="adminDeposits"></div><h3>Services</h3><div id="adminServices"></div>
-    </section>
-  </section>
-  <div id="notice" role="status"></div>
-  <footer>© <span id="year"></span> RHS SMM PANEL · Use services responsibly and follow each platform's terms.</footer>
-</main>
-<script src="/app.js"></script>
-</body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RHS SMM PANEL v2</title><link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><a class="brand" href="/">RHS <span>SMM PANEL</span></a><div id="topUser"></div></header>
+<main class="wrap"><section class="hero"><div><p class="eyebrow">RHS SOCIAL MEDIA MARKETING</p><h1>Run your panel.<br><span>Build your team.</span></h1><p class="muted">Own-provider service management with employee assignments and commission tracking.</p></div><div class="hero-card"><div class="dot"></div><b>RHS Operations Desk</b><p class="muted small">Customers · Orders · Team · Commissions</p><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i></div></div></section>
+<section id="auth" class="panel auth-grid"><div><h2>Sign in</h2><form id="loginForm"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password" required><button>Sign in</button></form></div><div><h2>Create customer account</h2><form id="registerForm"><input name="name" placeholder="Full name" required><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="10" placeholder="Password (10+ characters)" required><button class="secondary">Register</button></form></div></section>
+<section id="app" hidden><div class="stats"><div class="stat"><small>Wallet balance</small><strong id="balance">৳0</strong></div><div class="stat"><small>Account</small><strong id="userName">Customer</strong></div><div class="stat"><small>Role</small><strong id="userRole">Customer</strong></div></div>
+<div id="customerArea"><div class="columns"><section class="panel"><h2>Place an order</h2><form id="orderForm"><label>Service<select name="serviceId" id="serviceSelect" required></select></label><p id="serviceInfo" class="hint"></p><label>Target URL<input name="targetUrl" type="url" placeholder="https://..." required></label><label>Quantity<input name="quantity" type="number" min="1" max="100000" value="1" required></label><p id="pricePreview" class="hint"></p><button>Submit order</button></form></section><section class="panel"><h2>Add funds</h2><p class="muted small">Submit a payment reference for manual admin review. Never share your PIN or OTP.</p><form id="depositForm"><label>Method<select name="method"><option>bKash</option><option>Nagad</option><option>Bank transfer</option></select></label><label>Amount (BDT)<input name="amount" type="number" min="50" required></label><label>Transaction/reference ID<input name="reference" required></label><button class="secondary">Request deposit</button></form></section></div>
+<section class="panel"><h2>Available services</h2><div id="services" class="service-grid"></div></section><section class="panel"><h2>My orders</h2><div id="orders"></div></section><section class="panel"><h2>My deposits</h2><div id="deposits"></div></section></div>
+<section id="employeeArea" class="panel" hidden><h2>Employee workspace</h2><div class="stats"><div class="stat"><small>Total commission</small><strong id="commTotal">৳0</strong></div><div class="stat"><small>Unpaid commission</small><strong id="commUnpaid">৳0</strong></div><div class="stat"><small>Paid commission</small><strong id="commPaid">৳0</strong></div></div><h3>My assigned orders</h3><div id="employeeOrders"></div><h3>My commission history</h3><div id="employeeCommissions"></div></section>
+<section id="admin" class="panel" hidden><h2>Admin control centre</h2><div class="stats"><div class="stat"><small>Completed order revenue</small><strong id="revenue">৳0</strong></div><div class="stat"><small>Total commissions</small><strong id="adminComm">৳0</strong></div><div class="stat"><small>Unpaid commissions</small><strong id="adminUnpaid">৳0</strong></div></div>
+<h3>Create employee account</h3><form id="employeeForm" class="service-form"><input name="name" placeholder="Employee full name" required><input name="email" type="email" placeholder="Employee email" required><input name="password" type="password" minlength="10" placeholder="Temporary password (10+ chars)" required><input name="commissionRate" type="number" min="0" max="100" step=".1" value="10" placeholder="Commission %" required><button>Create employee</button></form><p class="hint">Commission is calculated as a percentage of the order amount when you approve completion.</p>
+<h3>Employees</h3><div id="employees"></div><h3>All orders — assign and approve</h3><div id="adminOrders"></div><h3>Deposit requests</h3><div id="adminDeposits"></div><h3>Commission payments</h3><div id="adminCommissions"></div><h3>Manage services</h3><form id="serviceForm" class="service-form"><input name="title" placeholder="Service title" required><input name="platform" placeholder="Platform" required><input name="category" placeholder="Category" required><input name="price" type="number" min="1" placeholder="Price per unit (BDT)" required><input name="description" placeholder="Description" required><button>Add service</button></form><div id="adminServices"></div></section></section>
+<div id="notice" role="status"></div><footer>© <span id="year"></span> RHS SMM PANEL · Promote authentic, platform-compliant services only.</footer></main><script src="/app.js"></script></body></html>

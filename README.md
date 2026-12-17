@@ -1,60 +1,49 @@
-# RHS SMM PANEL
+# RHS SMM PANEL v2 — Employee Commission Edition
 
-A starter web app for managing **legitimate social media marketing services**. It includes customer registration/login, service catalogue, order requests, wallet balance, manual deposit review, and an admin dashboard.
+Own-provider SMM business management starter with customer ordering, admin controls, employee accounts, order assignment, completion approval, and commission ledger.
 
-This starter is for services such as content creation, profile optimization, analytics, paid-ad campaign setup, and creator outreach. It does **not** automate fake followers, fake likes/reactions, bot activity, or other inauthentic engagement. Those can violate social platforms' rules and mislead customers.
-
-## Requirements
-- Node.js 20 or newer
-- npm
+The starter supports legitimate services such as content creation, page/profile optimization, analytics, advertising campaign setup, and creator outreach. It does not automate fake followers, fake likes/reactions, bots, or inauthentic engagement.
 
 ## Run locally
-1. Download and unzip this project.
-2. Open a terminal inside the `rhs-smm-panel` folder.
-3. Install packages:
-   ```bash
-   npm install
-   ```
+1. Install Node.js 20+.
+2. Extract this ZIP and open a terminal in the project folder.
+3. Run `npm install`.
 4. Copy `.env.example` to `.env`.
-5. Change `SESSION_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `.env`.
-6. Start:
-   ```bash
-   npm start
-   ```
+5. Set a strong `SESSION_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+6. Run `npm start`.
 7. Open `http://localhost:3000`.
 
-The database is created automatically at `data/rhs-smm.sqlite`. Keep the `data` folder backed up.
+Database is created at `data/rhs-smm.sqlite`. Back it up.
 
-## Admin
-The first admin account is created from `ADMIN_EMAIL` and `ADMIN_PASSWORD` on startup if that email does not already exist. Sign in with those credentials to access admin management.
+## Admin workflow
+- Sign in using credentials from `.env`.
+- Create employee accounts and set each employee's commission percentage.
+- Assign new customer orders to employees.
+- Employees sign in and submit work as completed.
+- Admin changes the order to `Completed` to calculate and record commission once.
+- In Admin Control Centre, mark commission ledger entries as paid after actually paying the employee.
 
-## Current features
-- Customer registration and login
-- Service catalogue with editable services
-- Order submission and status updates
-- Wallet balance and manual deposit requests
-- Admin approval/rejection of deposits
-- Admin order management and service enable/disable
-- SQLite persistence and password hashing
+Commission formula: `order amount × employee commission rate ÷ 100`. Commission is based on the order's full charged amount in this starter. Decide whether your real business should calculate commission on gross revenue or net profit before going live.
 
-## Important before production
-This is a starter project, not a finished payment platform. Before accepting real customers:
-- Deploy behind HTTPS and set `NODE_ENV=production`.
-- Use a long, unique `SESSION_SECRET`.
-- Configure a persistent session store (the default Express MemoryStore is not suitable for production).
-- Add CSRF protection, email verification, password reset, audit logs, backups, and stronger admin controls.
-- Integrate a legitimate payment gateway; do not collect customers' payment PINs or OTPs.
-- Publish clear refund, privacy, delivery, and support policies.
-- Check each platform's terms and applicable local laws.
-- Never promise guaranteed reach, followers, likes, or sales.
+## Existing v1 database
+The app adds missing columns to an existing v1 SQLite database automatically. Back up your database before upgrading.
 
 ## GitHub upload
-Create a new GitHub repository named `rhs-smm-panel`, then upload the project files (do not upload `.env`, `node_modules`, or the `data` folder). You can also use Git:
+Create a GitHub repository named `rhs-smm-panel`, then upload these project files. Do not upload `.env`, `node_modules`, or `data/`.
 ```bash
 git init
 git add .
-git commit -m "Initial RHS SMM Panel"
+git commit -m "RHS SMM Panel v2 employee commissions"
 git branch -M main
 git remote add origin https://github.com/YOUR-USERNAME/rhs-smm-panel.git
 git push -u origin main
 ```
+
+## Before production
+This is a starter, not a production-ready payment system. Before accepting real customers:
+- Deploy behind HTTPS and set `NODE_ENV=production`.
+- Use a long, unique session secret and a persistent session store (Express MemoryStore is not production-ready).
+- Add CSRF protection, email verification, password reset, audit logs, role-based access review, backups, and monitoring.
+- Integrate a legitimate payment gateway; never collect payment PINs or OTPs.
+- Publish privacy, refund, delivery, and support policies.
+- Follow applicable laws and each social platform's terms.
